@@ -22,7 +22,7 @@ set("n", "]h", cmd("Gitsigns next_hunk"), { desc = "Next git hunk" })
 -- Search ==============================================================================================================
 nmap_leader("sr",       cmd("GrugFar"),                                                      "Search and replace")
 nmap_leader("<space>",  cmd("lua Snacks.picker.smart({filter = {cwd = true}})"),             "Files")
-nmap_leader("<leader>", cmd("lua Snacks.picker.grep()"),                                     "Grep")
+nmap_leader("sw",       cmd("lua Snacks.picker.grep()"),                                     "Grep")
 nmap_leader("sb",       cmd("lua Snacks.picker.buffers()"),                                  "Buffers")
 nmap_leader("sh",       cmd("lua Snacks.picker.help()"),                                     "Vim help pages")
 nmap_leader("sl",       cmd("lua Snacks.picker.lazy({layout = {preset = 'vscode'}})"),       "Plugin specs")
