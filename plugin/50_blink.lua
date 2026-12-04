@@ -13,18 +13,11 @@ require("blink.cmp").setup({
     -- C-k: Toggle signature help (if signature.enabled = true)
     --
     -- See :h blink-cmp-config-keymap for defining your own keymap
-    keymap = {
-        preset = "enter",
-        ["<C-k>"] = { "select_prev", "fallback" },
-        ["<C-j>"] = { "select_next", "fallback" },
-    },
-
+    keymap = { preset = "enter" },
     snippets = { preset = "luasnip" },
     signature = { enabled = true },
-
-    appearance = {
-        nerd_font_variant = "mono",
-    },
+    appearance = { nerd_font_variant = "mono" },
+    fuzzy = { implementation = "prefer_rust_with_warning" },
 
     completion = {
         documentation = { auto_show = true },
@@ -51,11 +44,4 @@ require("blink.cmp").setup({
             },
         },
     },
-
-    -- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
-    -- You may use a lua implementation instead by using `implementation = "lua"` or fallback to the lua implementation,
-    -- when the Rust fuzzy matcher is not available, by using `implementation = "prefer_rust"`
-    --
-    -- See the fuzzy documentation for more information
-    fuzzy = { implementation = "prefer_rust_with_warning" },
 })
