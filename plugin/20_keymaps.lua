@@ -8,7 +8,7 @@ nmap_leader("-",  "<C-W>s",                                 "Split window below"
 nmap_leader("|",  "<C-W>v",                                 "Split window right")
 nmap_leader("x",  cmd("tabclose"),                          "Close tab")
 nmap_leader("bD", cmd("lua MiniBufremove.delete(0, true)"), "Force delete buffer")
-set("n", "<s-q>", cmd("lua MiniBufremove.delete()"), { desc = "Delete buffer" })
+-- set("n", "<s-q>", cmd("lua MiniBufremove.delete()"), { desc = "Delete buffer" })
 
 -- Git =================================================================================================================
 nmap_leader("gh",  cmd("Gitsigns preview_hunk_inline"), "Toggle git hunk (inline)")
@@ -68,10 +68,6 @@ nmap_leader("cm", cmd("Mason"), "Mason")
 nmap_leader("u", cmd('lua require("undotree").open({command = "60vnew"})'), "Undotree")
 
 -- Split/terminal navigation
-set({"n", "t"}, "<C-h>",     cmd("lua require('kitty-navigator').navigateLeft()"),  {desc = "Move left"})
-set({"n", "t"}, "<C-j>",     cmd("lua require('kitty-navigator').navigateDown()"),  {desc = "Move down"})
-set({"n", "t"}, "<C-k>",     cmd("lua require('kitty-navigator').navigateUp()"),    {desc = "Move up"})
-set({"n", "t"}, "<C-l>",     cmd("lua require('kitty-navigator').navigateRight()"), {desc = "Move right"})
 set({"n", "t"}, "<C-left>",  cmd("lua require('kitty-navigator').navigateLeft()"),  {desc = "Move left"})
 set({"n", "t"}, "<C-down>",  cmd("lua require('kitty-navigator').navigateDown()"),  {desc = "Move down"})
 set({"n", "t"}, "<C-up>",    cmd("lua require('kitty-navigator').navigateUp()"),    {desc = "Move up"})
@@ -91,8 +87,10 @@ nmap_leader("nt", cmd("lua vim.g.mininotify_disable = not vim.g.mininotify_disab
 
 -- Misc ================================================================================================================
 -- Better up/down
-set({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
-set({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
+-- set({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
+-- set({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
+set({ "n", "x" }, "<down>", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
+set({ "n", "x" }, "<up>", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
 
 -- Auto-indent pasted text. `[ and `] are marks for the previously changed/yanked text
 -- set({ "n", "v" }, "p", "p`[v`]=<esc>_")
