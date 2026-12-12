@@ -31,3 +31,5 @@ end
 
 -- other language servers not controlled by mason
 vim.lsp.enable("gleam")
+vim.lsp.enable("ty")
+vim.lsp.enable("mise")
