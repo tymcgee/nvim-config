@@ -1,7 +1,7 @@
 local set_key = function(rhs, lhs, buf) vim.keymap.set("n", rhs, lhs, { buffer = buf, silent = true }) end
 
 Config.new_autocmd("FileType", nil, function() vim.opt.formatoptions:remove({ "c", "o" }) end, "Proper 'formatoptions'")
-Config.new_autocmd("TextYankPost", nil, function() vim.highlight.on_yank() end, "Highlight on yank")
+Config.new_autocmd("TextYankPost", nil, function() vim.hl.hl_op() end, "Highlight on yank")
 Config.new_autocmd("VimResized", nil, function() vim.cmd("tabdo wincmd =") end, "Resize splits")
 
 -- Close some filetypes with 'q'
